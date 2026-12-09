@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Chronos évolue !</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Source Sans 3', sans-serif;
+    background: #325AFF;
+    color: #FFFFFF;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.countdown-container {
+    width: 100%;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.headline {
+    font-size: clamp(26px, 4vw, 36px);
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(15px, 4vw, 55px);
+    flex-wrap: wrap;
+}
+
+.time-unit {
+    min-width: 75px;
+}
+
+.number {
+    font-size: clamp(42px, 8vw, 76px);
+    font-weight: 900;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.label {
+    font-size: 15px;
+    font-weight: 900;
+    margin-top: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.footer {
+    font-size: 20px;
+    font-weight: 400;
+    margin-top: 35px;
+}
+
+@media (max-width: 480px) {
+    .countdown {
+        gap: 25px 15px;
+    }
+
+    .time-unit {
+        min-width: 65px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="countdown-container">
+
+    <div class="headline">Chronos évolue !</div>
+
+    <div class="countdown" id="countdown">
+
+        <div class="time-unit">
+            <div class="number" id="days">00</div>
+            <div class="label">Jours</div>
+        </div>
+
+        <div class="time-unit">
+            <div class="number" id="hours">00</div>
+            <div class="label">Heures</div>
+        </div>
+
+        <div class="time-unit">
+            <div class="number" id="minutes">00</div>
+            <div class="label">Minutes</div>
+        </div>
+
+        <div class="time-unit">
+            <div class="number" id="seconds">00</div>
+            <div class="label">Secondes</div>
+        </div>
+
+    </div>
+
+    <div class="footer">Rendez-vous le 5 janvier</div>
+
+</div>
+
+<script>
+const targetDate = new Date("2027-01-05T00:00:00+01:00").getTime();
+
+function updateCountdown() {
+    const distance = targetDate - Date.now();
+
+    if (distance <= 0) {
+        document.getElementById("countdown").innerHTML =
+            '<div class="number">C’est le jour J !</div>';
+        clearInterval(timer);
+        return;
+    }
+
+    const days = Math.floor(distance / 86400000);
+    const hours = Math.floor((distance / 3600000) % 24);
+    const minutes = Math.floor((distance / 60000) % 60);
+    const seconds = Math.floor((distance / 1000) % 60);
+
+    document.getElementById("days").textContent = String(days).padStart(2, '0');
+    document.getElementById("hours").textContent = String(hours).padStart(2, '0');
+    document.getElementById("minutes").textContent = String(minutes).padStart(2, '0');
+    document.getElementById("seconds").textContent = String(seconds).padStart(2, '0');
+}
+
+updateCountdown();
+const timer = setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
